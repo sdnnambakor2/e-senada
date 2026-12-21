@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id" class="theme-midnight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-SENADA | E-Data Kelas System Nambakor Dua</title>
+  <link rel="icon" type="image/png" href="https://cdn.phototourl.com/member/2026-10-02-584599cd-09d9-4324-a422-b46d1b8fd97b.png">
+  <!-- PERCEPAT KONEKSI JARINGAN KE SERVER APPS SCRIPT SEJAK MILIDETIK KE-0 -->
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="dns-prefetch" href="https://script.google.com">
+  <link rel="dns-prefetch" href="https://script.googleusercontent.com">
+
+  <!-- DUAL-MODE LAUNCHER INSTAN: 0ms DI APPS SCRIPT, LANGSUNG KE LOGIN TANPA PRELOADER DI GITHUB PAGES -->
+  <script>
+    (function () {
+      // PASTIKAN URL INI SAMA PERSIS DENGAN URL DEPLOYMENT TERBARU APPS SCRIPT (/exec)
+      var GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwtFRkyTqa2K9V_5ms6FGD-qEsFhE50G4PAbbMimYDrhCeui_AeUBXdN_ccNogHrMY_1Q/exec';
+      var GITHUB_LAUNCH_MODE = 'IFRAME'; // 'IFRAME' (URL GitHub tetap di address bar) | 'REDIRECT' (Lempar langsung ke URL GAS)
+
+      // Di Apps Script, scriptlet dieksekusi server menjadi 'GAS_OK' -> langsung keluar 0ms (tidak mengganggu GAS).
+      // Di GitHub Pages, teks mentah tidak dieksekusi server -> false.
+      var isGasRuntime = ('<?!= "GAS_OK" ?>' === 'GAS_OK');
+      if (isGasRuntime) return;
+
+      // Sembunyikan seluruh DOM statis bawaan GAS agar scriptlet tidak pernah terlihat di GitHub Pages
+      document.documentElement.style.background = '#020617';
+      var hideStyle = document.createElement('style');
+      hideStyle.textContent =
+        'html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;height:100dvh!important;background:#020617!important;overflow:hidden!important}' +
+        'body>*:not(#gh-launcher-root){display:none!important}';
+      document.head.appendChild(hideStyle);
+
+      // Mendukung URL Gmail pribadi (/macros/s/.../exec) maupun belajar.id/Workspace (/a/macros/.../s/.../exec)
+      var isUrlValid = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+\/|macros\/)s\/.+\/exec(\?.*)?$/.test(GAS_WEBAPP_URL) &&
+        GAS_WEBAPP_URL.indexOf('PASTE_DEPLOYMENT_ID') === -1;
+
+      var targetUrl = GAS_WEBAPP_URL;
+      if (isUrlValid && window.location.search) {
+        targetUrl += (targetUrl.indexOf('?') === -1 ? '?' : '&') + window.location.search.slice(1);
+      }
+
+      // Jika mode REDIRECT dipilih, langsung lempar di milidetik ke-0 tanpa merender preloader
+      if (isUrlValid && GITHUB_LAUNCH_MODE === 'REDIRECT') {
+        try { window.location.replace(targetUrl); } catch (e) { window.location.href = targetUrl; }
+        return;
+      }
+
+      var mounted = false;
+      function mountGitHubLauncher() {
+        if (mounted || !document.body || document.getElementById('gh-launcher-root')) return;
+        mounted = true;
+
+        var safeUrl = targetUrl.replace(/"/g, '&quot;');
+        var root = document.createElement('div');
+        root.id = 'gh-launcher-root';
+        root.style.cssText = 'position:fixed;inset:0;width:100%;height:100dvh;z-index:2147483647;background:#020617;overflow:hidden;';
+
+        if (!isUrlValid) {
+          root.style.cssText += 'display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;';
+          root.innerHTML = '<div style="max-width:420px;background:#0f172a;border:1px solid #334155;border-radius:20px;padding:24px;"><h2 style="margin:0 0 8px;color:#38bdf8;font-size:18px;">URL Web App GAS Belum Diisi</h2><p style="margin:0;color:#94a3b8;font-size:13px;line-height:1.6;">Buka file <b>index.html</b> lalu ganti nilai <code>GAS_WEBAPP_URL</code> dengan URL Deployment Google Apps Script yang berakhiran <b>/exec</b>.</p></div>';
+          document.body.appendChild(root);
+          return;
+        }
+
+        // Langsung pasang iframe fullscreen TANPA overlay "MEMUAT E-SENADA..."
+        var iframe = document.createElement('iframe');
+        iframe.id = 'gh-gas-frame';
+        iframe.src = targetUrl;
+        iframe.title = 'E-SENADA | E-Data Kelas System Nambakor Dua';
+        iframe.setAttribute('allow', 'clipboard-read; clipboard-write; fullscreen; camera; microphone');
+        iframe.setAttribute('allowfullscreen', 'true');
+        iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+        iframe.setAttribute('fetchpriority', 'high');
+        iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#020617;';
+
+        var isLoaded = false;
+        iframe.onload = function () {
+          isLoaded = true;
+          var fb = document.getElementById('gh-fallback-bar');
+          if (fb && fb.parentNode) fb.parentNode.removeChild(fb);
+        };
+
+        root.appendChild(iframe);
+        document.body.appendChild(root);
+
+        // Pengaman anti-gagal diam-diam: hanya muncul jika > 12 detik browser memblokir embed
+        setTimeout(function () {
+          if (isLoaded || document.getElementById('gh-fallback-bar')) return;
+          var fb = document.createElement('div');
+          fb.id = 'gh-fallback-bar';
+          fb.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;background:#0f172a;border:1px solid #334155;border-radius:9999px;padding:8px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 25px rgba(0,0,0,0.45);font-family:system-ui,-apple-system,sans-serif;';
+          fb.innerHTML = '<span style="font-size:11px;color:#cbd5e1;white-space:nowrap;">Halaman belum tampil?</span><a href="' + safeUrl + '" target="_top" style="padding:6px 14px;border-radius:9999px;background:#4f46e5;color:#fff;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;">Buka Langsung</a>';
+          root.appendChild(fb);
+        }, 12000);
+      }
+
+      // Suntikkan iframe SEGERA saat <body> mulai terbentuk (tanpa menunggu parsing sisa HTML)
+      if (document.body) {
+        mountGitHubLauncher();
+      } else if (typeof MutationObserver !== 'undefined') {
+        var obs = new MutationObserver(function () {
+          if (document.body) {
+            obs.disconnect();
+            mountGitHubLauncher();
+          }
+        });
+        obs.observe(document.documentElement, { childList: true });
+      }
+      document.addEventListener('DOMContentLoaded', mountGitHubLauncher);
+    })();
+  </script>
+
+  <!-- Tailwind CSS Play CDN (WAJIB DI ATAS tailwind.config) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#f0f3ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5',
+                700: '#4338ca', 900: '#1e1b4b', 950: '#0f172a'
+              }
+            },
+            fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'] }
+          }
+        }
+      };
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Pustaka PDF.js untuk konversi kilat PDF ke Gambar Ringan -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+    }
+  </script>
+  <!-- Pustaka SheetJS untuk Import & Template Excel Data Siswa (Anti-Gagal) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <?!= include('Styles'); ?>
+</head>
+<body class="font-sans antialiased flex h-screen overflow-hidden relative">
+
+  <div id="print-area" class="hidden"></div>
+
+<?!= include('UI_Login'); ?>
+
+  <aside id="sidebar" class="w-72 flex-shrink-0 flex flex-col justify-between transition-all duration-300 z-50 fixed md:relative h-full -translate-x-full md:translate-x-0 border-r overflow-y-auto">
+    <div>
+      <div class="h-20 flex items-center justify-between px-5 border-b sticky top-0 z-20 glass-nav">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Logo Sekolah tanpa Kotak Latar Belakang -->
+          <img src="https://cdn.phototourl.com/member/2026-10-02-584599cd-09d9-4324-a422-b46d1b8fd97b.png" alt="Logo Sekolah" class="w-12 h-12 object-contain flex-shrink-0 drop-shadow-md">
+          <div class="sidebar-esenada-wrap">
+            <h1 class="sidebar-esenada-title">E-SENADA</h1>
+            <div class="sidebar-esenada-line" aria-hidden="true"></div>
+            <span class="text-[10px] text-cyan-500 font-extrabold tracking-widest uppercase leading-none block whitespace-nowrap">REALTIME SPREADSHEET</span>
+          </div>
+        </div>
+        <button onclick="toggleSidebar()" class="md:hidden app-text-sub hover:opacity-80 p-2 flex-shrink-0">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <div id="sidebar-dash-wrap" class="p-4">
+        <button onclick="openDashboard()" id="nav-dash" class="w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-indigo-800 text-white shadow-lg transition-all hover:brightness-110">
+          <div class="w-8 h-8 rounded-xl bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-center text-indigo-100">
+            <i class="fa-solid fa-chart-pie text-sm"></i>
+          </div>
+          <span>Dashboard Utama</span>
+        </button>
+      </div>
+
+      <div class="px-5 py-2">
+        <div id="sidebar-kelas-title" class="px-2 pb-3 text-[10px] font-black tracking-widest app-text-sub uppercase flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span> Modul Guru Kelas
+        </div>
+        <div class="space-y-2.5" id="accordion-group"></div>
+
+        <div id="sidebar-guru-wrap" class="mt-2.5">
+          <button onclick="openTeachersModule()" id="nav-guru" class="sidebar-mod-btn sidebar-mod-single w-full flex items-center justify-between px-3 py-2.5 text-xs font-extrabold app-text-main">
+            <span class="flex items-center gap-2.5">
+              <span class="sidebar-mod-icon bg-cyan-500/15 text-cyan-400">
+                <i class="fa-solid fa-chalkboard-user text-xs"></i>
+              </span>
+              <span>Data Guru</span>
+            </span>
+            <i class="fa-solid fa-chevron-right text-[10px] text-cyan-400/80"></i>
+          </button>
+        </div>
+
+        <!-- MENU KHUSUS MASTER ADMIN: KELOLA AKUN LOGIN GURU -->
+        <div id="sidebar-akun-wrap" class="mt-2.5 hidden">
+          <button onclick="openAdminAkunModal()" id="nav-akun-admin" class="sidebar-mod-btn sidebar-mod-single w-full flex items-center justify-between px-3 py-2.5 text-xs font-extrabold app-text-main">
+            <span class="flex items-center gap-2.5">
+              <span class="sidebar-mod-icon bg-amber-500/15 text-amber-400">
+                <i class="fa-solid fa-user-shield text-xs"></i>
+              </span>
+              <span>Kelola Akun Login</span>
+            </span>
+            <i class="fa-solid fa-key text-[10px] text-amber-400/80"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+      <div class="p-4 border-t border-slate-800/20 space-y-2.5">
+        <!-- INFO AKUN AKTIF & TOMBOL KELUAR (LOGOUT) -->
+        <div id="sidebar-user-badge" class="glass-card p-3 rounded-2xl border border-indigo-500/30 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white flex items-center justify-center flex-shrink-0 text-xs font-black shadow">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div class="overflow-hidden">
+              <p id="sidebar-user-name" class="text-[11px] font-black app-text-main truncate">-</p>
+              <p id="sidebar-user-role" class="text-[9px] font-extrabold text-cyan-400 uppercase tracking-wider truncate">-</p>
+            </div>
+          </div>
+          <button onclick="logoutUser()" title="Keluar Aplikasi" class="px-2.5 py-1.5 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white text-[10px] font-black shadow flex items-center gap-1 flex-shrink-0 transition-all">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+
+        <div class="glass-card p-3 rounded-2xl flex items-center gap-3.5">
+          <!-- Container Ikon Waktu Dinamis (Tanpa Kotak/Background Bersih) -->
+          <div class="w-9 h-9 flex items-center justify-center flex-shrink-0">
+            <i id="sync-time-icon" class="fa-solid fa-sun text-xl text-amber-400 animate-spin-slow"></i>
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-xs font-black app-text-main truncate">Auto-Sync Fast</p>
+            <p class="text-[10px] text-emerald-500 font-extrabold flex items-center gap-1.5 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span id="sync-time-text">Selamat Pagi</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      </aside>
+
+  <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-40 hidden md:hidden"></div>
+
+  <div class="flex-1 flex flex-col h-full overflow-hidden">
+    <header class="h-16 md:h-20 glass-nav flex items-center justify-between px-4 md:px-10 z-30 flex-shrink-0">
+      <div class="flex items-center gap-3 md:gap-4 overflow-hidden">
+        <button onclick="toggleSidebar()" class="md:hidden app-text-main p-1.5 flex-shrink-0">
+          <i class="fa-solid fa-bars-staggered text-lg"></i>
+        </button>
+        <div class="truncate">
+          <h2 id="page-title" class="text-sm md:text-xl font-black app-text-main tracking-wide truncate">Dashboard Informasi</h2>
+          <div class="hidden md:flex items-center gap-2 mt-0.5">
+            <span id="label-kelas-aktif" class="text-[11px] font-extrabold text-cyan-500 bg-cyan-500/10 px-3 py-0.5 rounded-full border border-cyan-500/30">Gabungan Kelas 1 - 6</span>
+            <span class="app-text-sub text-xs font-semibold">• Semester II (Genap)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SISI KANAN HEADER: GANTI TEMA, SYNC SKB, REFRESH (TERBUNGKUS RAPI) -->
+      <div class="flex items-center gap-2 md:gap-3 flex-shrink-0">
+        <!-- DYNAMIC ANIMATED THEME TOGGLE (2 PILIHAN: GELAP & TERANG SAJA) -->
+        <button type="button" onclick="cycleTheme()" id="btn-theme-toggle" title="Ganti Tema Tampilan" aria-label="Ganti Tema Tampilan" class="relative flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-400 border border-indigo-500/40 shadow-lg transition-all duration-300 hover:scale-105 active:scale-95">
+          <span class="theme-icon-item theme-icon-moon" aria-hidden="true">
+            <i class="fa-solid fa-moon text-base md:text-lg text-indigo-400"></i>
+          </span>
+          <span class="theme-icon-item theme-icon-sun" aria-hidden="true">
+            <i class="fa-solid fa-sun text-base md:text-lg text-amber-500"></i>
+          </span>
+        </button>
+
+        <button id="btn-sync-skb" onclick="forceSyncLiburSKB()" class="flex items-center gap-2 px-3 py-2 md:px-3.5 md:py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/40 rounded-xl text-xs font-extrabold shadow-md transition-all">
+          <i class="fa-solid fa-sync text-xs md:text-sm"></i>
+          <span class="hidden sm:inline">Sync SKB 3 Menteri</span>
+        </button>
+
+        <button onclick="loadInitialData(true)" class="flex items-center gap-2 px-3 py-2 md:px-4 md:py-2.5 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-500 border border-indigo-500/40 rounded-xl text-xs font-extrabold shadow-md transition-all">
+
+          <i class="fa-solid fa-rotate text-xs md:text-sm"></i>
+          <span class="hidden sm:inline">Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto pt-3 md:pt-4 pb-6 px-4 md:px-8 space-y-5">
+
+      <div id="toast" class="hidden fixed bottom-8 right-8 z-[60] glass-card px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-indigo-500/50">
+        <div id="toast-icon-box" class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-500 text-base">
+          <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+        </div>
+        <span id="toast-msg" class="text-xs font-extrabold app-text-main">Tersimpan di Spreadsheet</span>
+      </div>
+
+      <?!= include('UI_Dashboard'); ?>
+      <?!= include('UI_Akademik'); ?>
+      <?!= include('UI_Dokumen'); ?>
+    </main>
+
+  </div>
+
+  <?!= include('UI_Modals'); ?>
+
+  <?!= include('JS_Core'); ?>
+  <?!= include('JS_Dashboard_Admin'); ?>
+  <?!= include('JS_Siswa_Presensi'); ?>
+  <?!= include('JS_Nilai_Rapor'); ?>
+  <?!= include('JS_Dokumen'); ?>
+</body>
+</html>
